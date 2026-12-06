@@ -1,5 +1,6 @@
 import os
 
+
 def load_env(filepath=".env"):
     if not os.path.exists(filepath):
         return
