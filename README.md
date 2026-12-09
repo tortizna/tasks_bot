@@ -2,17 +2,30 @@
 
 ## Local
 
-Activate env (if not activated)
+Install venv and dependencies
 
-`source venv/bin/activate`
+```
+pip install virtualenv
+python -m venv vevn
+```
+
+Activate env
+
+```
+source venv/bin/activate
+```
 
 Run bot python script
 
-`python bot.py`
+```
+python bot.py
+```
 
 ## Docker compose
 
-`docker compose run`
+```
+docker compose run
+```
 
 # TODO list
 
