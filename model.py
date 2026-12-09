@@ -1,6 +1,5 @@
 from datetime import date
 from dataclasses import dataclass, field
-from itertools import count
 from datetime import datetime
 
 
@@ -9,10 +8,10 @@ class Task:
     """ToDo list task model"""
 
     name: str
-    tg_user_id: int
-    task_id: int = field(default_factory=count(1).__next__, init=False)
+    user_id: int
+    # TODO figure how to work with autoincrement without None, task_id should persist
+    task_id: int | None = None  # = field(default_factory=count(1).__next__, init=False)
     created_at: datetime = field(default_factory=datetime.now, init=False)
-    user_id: int = field(default_factory=count(1).__next__, init=False)
     is_done: bool = False
     due_date: date | None = None
 
@@ -32,15 +31,8 @@ class User:
     """User model"""
 
     user_id: int  # = field(default_factory=count(1).__next__, init=False)
+    msg_id: int | None
     tasks: list = field(default_factory=list)
 
     def add_task(self, task: Task):
         self.tasks.append(task)
-
-
-if __name__ == "__main__":
-    task_1 = Task(name="")
-    task_2 = Task(name="")
-
-    print(task_1.task_id)
-    print(task_2.task_id)
