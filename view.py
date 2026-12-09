@@ -21,7 +21,7 @@ def tasks_screen(
         tasks_buttons.append(
             types.InlineKeyboardButton(
                 text=str(i + page_start),
-                callback_data=f"open_task:{current_page}:{task.task_id}",
+                callback_data=f"open_task:{i + page_start}:{current_page}:{task.task_id}",
             )
         )
 
@@ -44,7 +44,9 @@ def tasks_screen(
     return text, markup
 
 
-def task_screen(task: Task, page: int = 0) -> tuple[str, types.InlineKeyboardMarkup]:
+def task_screen(
+    task: Task, page: int = 0, number: int = 0
+) -> tuple[str, types.InlineKeyboardMarkup]:
     markup = types.InlineKeyboardMarkup()
     buttons = []
     buttons.append(types.InlineKeyboardButton(text="↩️", callback_data=f"tasks:{page}"))
@@ -53,6 +55,6 @@ def task_screen(task: Task, page: int = 0) -> tuple[str, types.InlineKeyboardMar
     )
     markup.row(*buttons)
 
-    text = f"{task.task_id}. {task.name}\nДата выполнения: {task.due_date}"
+    text = f"{number}. {task.name}\nДата выполнения: {task.due_date}"
 
     return text, markup
