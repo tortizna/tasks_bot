@@ -63,15 +63,15 @@ class SQLAlchmemyTasksRepo(SQLAlchemyRepo):
         return self.session.scalar(stmt)
 
     def get_user_tasks(self, user_id: int) -> list[Task]:
-        stmt = select(Task).where(Task.user_id == user_id)
+        stmt = select(Task).where(Task.user_id == user_id).order_by(Task.created_at.desc())
         return list(self.session.scalars(stmt).all())
 
     def get_active(self, user_id: int) -> list[Task]:
-        stmt = select(Task).where(Task.user_id == user_id, Task.is_done.is_(False))
+        stmt = select(Task).where(Task.user_id == user_id, Task.is_done.is_(False)).order_by(Task.created_at.desc())
         return list(self.session.scalars(stmt).all())
 
     def get_all(self) -> list[Task]:
-        return list(self.session.scalars(select(Task)).all())
+        return list(self.session.scalars(select(Task).order_by(Task.created_at).desc()).all())
 
 
 class SQLAlchemyUserRepo(SQLAlchemyRepo):
